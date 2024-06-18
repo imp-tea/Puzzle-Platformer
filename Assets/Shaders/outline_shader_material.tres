@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ilei7l064cdr"]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/outline.gdshader" id="1_stqq5"]
+
+[resource]
+shader = ExtResource("1_stqq5")
+shader_parameter/is_active = true

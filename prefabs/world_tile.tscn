@@ -1,0 +1,147 @@
+[gd_scene load_steps=11 format=3 uid="uid://dx8d6eewkcjg0"]
+
+[ext_resource type="Script" path="res://Scripts/world_tile.gd" id="1_0yfvc"]
+[ext_resource type="Shader" path="res://Assets/Shaders/scroll.gdshader" id="1_gpuh3"]
+[ext_resource type="Texture2D" uid="uid://ccbi0xo25o3yn" path="res://Assets/Images/Background/Brown.png" id="2_g8smy"]
+[ext_resource type="TileSet" uid="uid://cx14qjqnbed6l" path="res://Assets/Resources/terrain.tres" id="3_8t6xf"]
+[ext_resource type="Texture2D" uid="uid://cufru16opbw2e" path="res://Assets/Images/Menu/Borders.png" id="4_7rmjx"]
+[ext_resource type="Script" path="res://Scripts/Tile_Collider.gd" id="6_g08es"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m5yvd"]
+shader = ExtResource("1_gpuh3")
+shader_parameter/motion = Vector2(0, 8)
+shader_parameter/scale = 8.0
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_swdqc"]
+texture = ExtResource("4_7rmjx")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/left_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/left_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/bottom_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/top_side = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_side = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_side = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/terrains_peering_bit/top_side = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/terrains_peering_bit/right_side = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 0
+1:3/0/terrains_peering_bit/right_side = 0
+1:3/0/terrains_peering_bit/left_side = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/terrains_peering_bit/left_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_side = 0
+
+[sub_resource type="TileSet" id="TileSet_6uube"]
+tile_size = Vector2i(64, 64)
+terrain_set_0/mode = 2
+terrain_set_0/terrain_0/name = "Edges 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_swdqc")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1olk"]
+size = Vector2(256, 256)
+
+[node name="World Tile" type="Node2D"]
+script = ExtResource("1_0yfvc")
+
+[node name="BG" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_m5yvd")
+scale = Vector2(4, 4)
+texture = ExtResource("2_g8smy")
+centered = false
+
+[node name="Lock" type="ColorRect" parent="."]
+offset_right = 256.0
+offset_bottom = 256.0
+mouse_filter = 1
+color = Color(0.497474, 0.497474, 0.497474, 0.501961)
+
+[node name="Tiles" type="TileMap" parent="."]
+texture_filter = 1
+tile_set = ExtResource("3_8t6xf")
+format = 2
+layer_0/name = "Background"
+layer_0/navigation_enabled = false
+layer_1/name = "Foreground"
+layer_1/tile_data = PackedInt32Array()
+
+[node name="Borders" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_6uube")
+format = 2
+layer_0/name = "Layer 0"
+layer_0/tile_data = PackedInt32Array(131072, 0, 1, 196608, 0, 2, 65536, 0, 1, 65537, 65536, 1, 131073, 65536, 1, 196609, 65536, 2, 196610, 65536, 2, 196611, 131072, 2, 131074, 65536, 1, 65538, 65536, 1, 65539, 131072, 1, 0, 0, 0, 1, 65536, 0, 2, 65536, 0, 3, 131072, 0, 131075, 131072, 1)
+
+[node name="Area2D" type="Area2D" parent="." groups=["world_tile"]]
+script = ExtResource("6_g08es")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+position = Vector2(128, 128)
+shape = SubResource("RectangleShape2D_f1olk")
+
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

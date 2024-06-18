@@ -1,29 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://d2ckt2o8ix1o0"]
+[gd_scene load_steps=5 format=3 uid="uid://dbt3x8qj1sasd"]
 
-[ext_resource type="Script" path="res://Player.gd" id="1_raaxv"]
-[ext_resource type="SpriteFrames" uid="uid://dg6qftghgx4qw" path="res://Assets/Resources/player_spriteframes.tres" id="2_u4egm"]
-[ext_resource type="Script" path="res://Camera2D.gd" id="3_fnqge"]
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="1_3phum"]
+[ext_resource type="Material" uid="uid://ilei7l064cdr" path="res://Assets/Shaders/outline_shader_material.tres" id="2_ilh68"]
+[ext_resource type="SpriteFrames" uid="uid://dg6qftghgx4qw" path="res://Assets/Resources/player_spriteframes.tres" id="3_rx1qh"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3al3y"]
-radius = 11.0
-height = 26.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1iwe"]
+size = Vector2(20, 25)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(300, 300)
-script = ExtResource("1_raaxv")
+script = ExtResource("1_3phum")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 3)
-shape = SubResource("CapsuleShape2D_3al3y")
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_p1iwe")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-sprite_frames = ExtResource("2_u4egm")
-animation = &"wall_jump"
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, 4)
-zoom = Vector2(2, 2)
-process_callback = 0
-position_smoothing_enabled = true
-script = ExtResource("3_fnqge")
+material = ExtResource("2_ilh68")
+sprite_frames = ExtResource("3_rx1qh")
+animation = &"idle"
+frame_progress = 0.948635

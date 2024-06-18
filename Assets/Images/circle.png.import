@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5dwi0bv3cce2"
-path="res://.godot/imported/dino_run_no_tail.png-909d0030d444ef56e8c9e74c7205b983.ctex"
+uid="uid://du0dk7xphnpid"
+path="res://.godot/imported/circle.png-0df9374b36a2e576e1180d7574855e19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/dino_run_no_tail.png"
-dest_files=["res://.godot/imported/dino_run_no_tail.png-909d0030d444ef56e8c9e74c7205b983.ctex"]
+source_file="res://Assets/Images/circle.png"
+dest_files=["res://.godot/imported/circle.png-0df9374b36a2e576e1180d7574855e19.ctex"]
 
 [params]
 

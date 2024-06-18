@@ -1,0 +1,6 @@
+[gd_resource type="NoiseTexture2D" load_steps=2 format=3 uid="uid://des7g5chfk1w6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n7hp1"]
+
+[resource]
+noise = SubResource("FastNoiseLite_n7hp1")
